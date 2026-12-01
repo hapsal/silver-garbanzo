@@ -9,6 +9,8 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./database:/var/lib/postgresql
 
   backend:
     image: hapsal/backend-test
@@ -25,4 +27,3 @@ services:
   
   redis:
     image: redis
-
