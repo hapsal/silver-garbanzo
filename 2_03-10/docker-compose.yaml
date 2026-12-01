@@ -4,12 +4,25 @@ services:
     ports:
       - 5001:5001
 
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: postgres
+
   backend:
     image: hapsal/backend-test
     ports:
       - 8080:8080
     environment:
+      - REQUEST_ORIGIN=http://localhost:5001
       - REDIS_HOST=redis
+      - POSTGRES_USER=postgres
+      - POSTGRES_HOST=db
+      - POSTGRES_DATABASE=postgres
+    depends_on:
+      - db
   
   redis:
     image: redis
+
