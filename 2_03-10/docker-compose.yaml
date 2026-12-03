@@ -2,7 +2,7 @@ services:
   frontend:
     image: hapsal/frontend-test
     environment:
-      - REACT_APP_BACKEND_URL=http://localhost:8000
+      - REACT_APP_BACKEND_URL=http://localhost:8000/api
     ports:
       - 5001:5001
 
@@ -24,6 +24,7 @@ services:
       - POSTGRES_USER=postgres
       - POSTGRES_HOST=db
       - POSTGRES_DATABASE=postgres
+      - POSTGRES_PASSWORD=postgres
     depends_on:
       - db
   
